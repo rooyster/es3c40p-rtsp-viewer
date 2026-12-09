@@ -1,0 +1,7 @@
+#!/bin/sh
+tree=$(git rev-parse 'HEAD^{tree}')
+green=$(cat .pipeline/green 2>/dev/null)
+if [ "$tree" != "$green" ]; then
+  echo "pre-push: pipeline not green for HEAD. Run scripts/pipeline.ps1 -Stage all -Port COMx first" >&2
+  exit 1
+fi

@@ -1,0 +1,15 @@
+name: ci
+on: [pull_request, push]
+jobs:
+  host-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/lint.py
+      - run: python3 test/host/run_tests.py
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.4
+          target: esp32s3
+          command: idf.py build
+      - run: python3 scripts/verify_build.py build

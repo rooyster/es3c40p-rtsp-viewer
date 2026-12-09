@@ -1,0 +1,21 @@
+menu "RTSP Viewer"
+
+    config HOME_SSID
+        string "Wi-Fi SSID - set only in sdkconfig.local"
+        default ""
+
+    config HOME_PASSWORD
+        string "Wi-Fi password - set only in sdkconfig.local"
+        default ""
+
+    config RTSP_URLS
+        string "RTSP URLs, one screen per URL - set only in sdkconfig.local"
+        default ""
+        help
+            List of camera URLs separated by spaces, commas or semicolons. Each URL gets its own
+            screen; swipe to switch. Format: rtsp://user:password@address:554/path. Percent-encode
+            separators and special characters in user or password (space %20, comma %2C,
+            semicolon %3B, @ %40). Prefer the camera's H.264 sub-stream at 640x360 or less; the
+            software decoder (OpenH264) handles Baseline, Main and High profile, but not H.265.
+
+endmenu
