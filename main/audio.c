@@ -138,9 +138,10 @@ bool audio_open(int rate)
 void audio_close(void)
 {
     if (!s_dev) return;
+    const bool was_open = s_open;
+    s_open = false;
     xSemaphoreTake(s_io, portMAX_DELAY);
-    if (s_open) {
-        s_open = false;
+    if (was_open) {
         esp_codec_dev_close(s_dev);
         ESP_LOGI(TAG, "output closed, %lu underruns, %lu dropped", (unsigned long)s_ring.underruns,
                  (unsigned long)s_ring.dropped);
